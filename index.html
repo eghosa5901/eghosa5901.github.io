@@ -15,22 +15,33 @@
             justify-content: space-between;
         }
 
-        /* Main grid for books */
         .books {
-            flex: 1; /* take available space */
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 4rem;
-            padding: 0 4rem;
-            place-items: center; /* centers items */
-            align-content: center; /* centers the grid itself vertically */
+            position: relative;
+            width: 100%;
+            height: 80vh;
+            overflow: hidden;
+        }
+
+        .books a {
+            position: absolute;
+            display: block;
+            cursor: grab;
+            touch-action: none;
+            user-select: none;
+            -webkit-user-drag: none;
+            }
+
+        .books a:active {
+            cursor: grabbing;
         }
 
         .books img {
             width: 280px;
-            max-width: 80vw;
+            max-width: 35vw;
             height: auto;
-            cursor: pointer;
+            display: block;
+            pointer-events: none;
+            user-select: none;
         }
 
         /* Footer */
@@ -82,18 +93,19 @@
     <!-- Main navigation cards: each book image opens a key section of the site -->
     <main class="books">
 
-        <a href="html/OURCORNER.html">
-            <img src="assets/images/BOOKONE.png" alt="Our Corner">
-        </a>
+    <a href="html/OURCORNER.html" class="movable-book">
+        <img src="assets/images/BOOKONE.png" alt="Our Corner">
+    </a>
 
-        <a href="html/MEDIA.html">
-            <img src="assets/images/BOOKTWO.png" alt="Media">
-        </a>
+    <a href="html/MEDIA.html" class="movable-book">
+        <img src="assets/images/BOOKTWO.png" alt="Media">
+    </a>
 
-        <a href="html/FORUM.html">
-            <img src="assets/images/BOOKTHREE.png" alt="Forum">
-        </a>
-    </main>
+    <a href="html/FORUM.html" class="movable-book">
+        <img src="assets/images/BOOKTHREE.png" alt="Forum">
+    </a>
+
+</main>
     <!-- Quick links to audience form and fundraiser page -->
     <a href="html/ABOUT.html" class="audience-form-link">
     
@@ -115,5 +127,95 @@
     <a href="html/FUNDRAISER.html">FUNDRAISER</a>
 
 </footer>
+
+<script>
+const books = document.querySelectorAll('.movable-book');
+const container = document.querySelector('.books');
+
+let selectedBook = null;
+let startX = 0;
+let startY = 0;
+let originalX = 0;
+let originalY = 0;
+let highestZ = 10;
+let dragged = false;
+
+// Set the starting positions
+const positions = [
+    { x: 10, y: 20 },
+    { x: 40, y: 20 },
+    { x: 70, y: 20 }
+];
+
+books.forEach((book, index) => {
+    book.style.left = positions[index].x + '%';
+    book.style.top = positions[index].y + '%';
+
+    book.addEventListener('pointerdown', startDrag);
+    book.addEventListener('click', checkClick);
+});
+
+// Start dragging
+function startDrag(event) {
+    selectedBook = event.currentTarget;
+
+    event.preventDefault();
+
+    startX = event.clientX;
+    startY = event.clientY;
+
+    originalX = selectedBook.offsetLeft;
+    originalY = selectedBook.offsetTop;
+
+    dragged = false;
+    selectedBook.style.zIndex = ++highestZ;
+
+    document.addEventListener('pointermove', dragBook);
+    document.addEventListener('pointerup', stopDrag);
+}
+
+// Move the selected book
+function dragBook(event) {
+    if (!selectedBook) return;
+
+    const moveX = event.clientX - startX;
+    const moveY = event.clientY - startY;
+
+    if (Math.abs(moveX) > 4 || Math.abs(moveY) > 4) {
+        dragged = true;
+    }
+
+    if (!dragged) return;
+
+    const maxX = container.clientWidth - selectedBook.offsetWidth;
+    const maxY = container.clientHeight - selectedBook.offsetHeight;
+
+    selectedBook.style.left =
+        Math.max(0, Math.min(maxX, originalX + moveX)) + 'px';
+
+    selectedBook.style.top =
+        Math.max(0, Math.min(maxY, originalY + moveY)) + 'px';
+}
+
+// Stop dragging
+function stopDrag() {
+    if (!selectedBook) return;
+
+    selectedBook.dataset.dragged = dragged ? 'true' : 'false';
+
+    selectedBook = null;
+
+    document.removeEventListener('pointermove', dragBook);
+    document.removeEventListener('pointerup', stopDrag);
+}
+
+// Prevent navigation when the user has dragged a book
+function checkClick(event) {
+    if (event.currentTarget.dataset.dragged === 'true') {
+        event.preventDefault();
+        event.currentTarget.dataset.dragged = 'false';
+    }
+}
+</script>
 </body>
 </html>
