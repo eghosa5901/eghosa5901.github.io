@@ -97,7 +97,7 @@ body {
 
     animation: none;
 
-    transition: transform 0.1s ease, filter 0.5s ease;
+    transition: transform 0.5 s ease, filter 0.5s ease;
 }
 
 /* Hover effect */
