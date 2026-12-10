@@ -72,16 +72,67 @@ body {
    Release Image
 ========================= */
 .release {
-    position: relative; /* Required for NEW tag */
+    position: relative;
     display: inline-block;
+    width: 100%;
+    max-width: 600px;
 }
 
-.release img {
+.release a {
+    display: inline-block;
+    cursor: pointer;
+}
+
+.release a img {
     width: 100%;
     max-width: 600px;
     height: auto;
     border-radius: 4px;
     display: block;
+
+   filter:
+    drop-shadow(0 0 25px rgba(var(--glow-rgb, 180, 150, 255), 0.55))
+    drop-shadow(0 0 55px rgba(var(--glow-rgb, 180, 150, 255), 0.4))
+    drop-shadow(0 0 90px rgba(var(--glow-rgb, 180, 150, 255), 0.25));
+
+    animation: none;
+
+    transition: transform 0.1s ease, filter 0.5s ease;
+}
+
+/* Hover effect */
+.release a:hover img {
+    animation: none;
+
+    filter:
+        drop-shadow(0 0 20px rgba(var(--glow-rgb, 180, 150, 255), 0.8))
+        drop-shadow(0 0 50px rgba(var(--glow-rgb, 180, 150, 255), 0.65))
+        drop-shadow(0 0 90px rgba(var(--glow-rgb, 180, 150, 255), 0.4));
+
+    transform: scale(1.04);
+}
+
+/* Pulsing glow */
+@keyframes imageGlow {
+    from {
+        filter:
+            drop-shadow(0 0 10px rgba(var(--glow-rgb, 180, 150, 255), 0.4))
+            drop-shadow(0 0 30px rgba(var(--glow-rgb, 180, 150, 255), 0.25))
+            drop-shadow(0 0 50px rgba(var(--glow-rgb, 180, 150, 255), 0.15));
+    }
+
+    to {
+        filter:
+            drop-shadow(0 0 20px rgba(var(--glow-rgb, 180, 150, 255), 0.7))
+            drop-shadow(0 0 45px rgba(var(--glow-rgb, 180, 150, 255), 0.45))
+            drop-shadow(0 0 75px rgba(var(--glow-rgb, 180, 150, 255), 0.3));
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .release a img {
+        animation: none;
+    }
 }
 
 
@@ -431,3 +482,42 @@ button {
     }
 }
 
+
+/* Subtle coloured afterglow */
+.release a img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+
+    filter:
+        drop-shadow(0 0 8px rgba(var(--glow-rgb, 180, 150, 255), 0.5))
+        drop-shadow(0 0 18px rgba(var(--glow-rgb, 180, 150, 255), 0.3));
+
+    animation: imageGlow 3s ease-in-out infinite alternate;
+
+    transition: filter 0.4s ease, transform 0.4s ease;
+}
+
+/* Stronger glow when hovering */
+.release a:hover img {
+    filter:
+        drop-shadow(0 0 12px rgba(var(--glow-rgb, 180, 150, 255), 0.8))
+        drop-shadow(0 0 30px rgba(var(--glow-rgb, 180, 150, 255), 0.6));
+
+    transform: scale(1.02);
+}
+
+/* Gentle pulsing effect */
+@keyframes imageGlow {
+    from {
+        filter:
+            drop-shadow(0 0 6px rgba(var(--glow-rgb, 180, 150, 255), 0.35))
+            drop-shadow(0 0 14px rgba(var(--glow-rgb, 180, 150, 255), 0.2));
+    }
+
+    to {
+        filter:
+            drop-shadow(0 0 12px rgba(var(--glow-rgb, 180, 150, 255), 0.65))
+            drop-shadow(0 0 24px rgba(var(--glow-rgb, 180, 150, 255), 0.4));
+    }
+}
